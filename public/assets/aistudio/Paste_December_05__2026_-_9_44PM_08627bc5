@@ -1,0 +1,2860 @@
+# BUILD A COMPLETE PRODUCTION-READY WEB APPLICATION: SHE SCHOLAR
+
+Build a complete, modern, responsive, production-quality web application called **SheScholar**.
+
+## 1. PRODUCT NAME
+
+**SheScholar**
+
+### Tagline
+
+**"Find opportunities made for you."**
+
+Alternative supporting tagline:
+
+**"Scholarships, opportunities, and pathways — personalized for every student."**
+
+SheScholar is an AI-powered opportunity discovery and recommendation platform designed primarily for female students in India.
+
+The platform helps students discover:
+
+- Scholarships
+- Fellowships
+- Internships
+- Competitions
+- Hackathons
+- Training programs
+- Certifications
+- Research opportunities
+- Women-in-tech programs
+- Entrepreneurship programs
+- Grants
+- Career development opportunities
+
+The platform should personalize opportunities based on a student's profile instead of simply showing a large generic list.
+
+---
+
+# 2. CORE PROBLEM
+
+Students often miss opportunities because information is scattered across many websites.
+
+A student may not know:
+
+- Which scholarships she qualifies for
+- Whether her branch is eligible
+- Whether her academic year is eligible
+- Whether there is an income requirement
+- Whether an opportunity is specifically for women
+- What documents are required
+- When applications close
+- Whether a website or opportunity is genuine
+- Where the official application link is
+- Which internships or programs match her interests
+
+SheScholar solves this by creating a centralized, searchable, verified opportunity discovery system with personalized recommendations.
+
+IMPORTANT:
+
+SheScholar must NOT claim to be the final authority on eligibility.
+
+The platform should use language such as:
+
+- "Potentially relevant"
+- "Likely match"
+- "Matches the information in your profile"
+- "Please verify final eligibility on the official source"
+
+The official organization remains the final authority.
+
+---
+
+# 3. MAIN PRODUCT DIFFERENTIATOR
+
+Do NOT build this as a simple scholarship listing website.
+
+Do NOT make it just a CRUD application.
+
+The core product should be:
+
+**Student Profile → Eligibility Filtering → Relevance Matching → Explainable Recommendations → Deadline Tracking → Verified Official Source**
+
+The experience should feel like a personalized opportunity assistant.
+
+Example:
+
+A student enters:
+
+- Female
+- B.Tech
+- AI & ML
+- 3rd year
+- Andhra Pradesh
+- CGPA 8.4
+- Interested in AI, Python, research
+
+The platform should automatically identify opportunities that appear relevant to her profile.
+
+---
+
+# 4. TARGET USERS
+
+Primary users:
+
+- Female school students
+- Undergraduate students
+- B.Tech students
+- Diploma students
+- Postgraduate students
+- Female students looking for internships
+- Students from rural/semi-urban areas
+- Students who have difficulty finding verified opportunities
+- Students looking for women-focused programs
+
+Secondary users:
+
+- Colleges
+- Student clubs
+- Career cells
+- Scholarship organizations
+- Opportunity providers
+- Platform administrators
+
+---
+
+# 5. IMPORTANT DATA SOURCES
+
+Use official sources wherever possible.
+
+Priority sources for scholarships and government schemes:
+
+1. National Scholarship Portal:\
+   [https://scholarships.gov.in/](https://scholarships.gov.in/)
+2. UGC Student Corner:\
+   [https://www.ugc.gov.in/Home/student_Corner](https://www.ugc.gov.in/Home/student_Corner)
+3. AICTE official website:\
+   [https://www.aicte-india.org/](https://www.aicte-india.org/)
+4. Government of India's myScheme:\
+   [https://www.myscheme.gov.in/](https://www.myscheme.gov.in/)
+5. Official Ministry and State Government portals.
+
+For opportunities from companies, universities, foundations, and organizations:
+
+- Use the organization's official website.
+- Never treat an unknown third-party blog as the authoritative application source.
+- Always store the official source/application URL.
+
+The current National Scholarship Portal provides scholarship scheme information, eligibility details, application timelines, and official application functionality. UGC also publishes scholarship and fellowship information. myScheme is an official government discovery platform based on citizen eligibility. Use these sources as trusted references, not as content to impersonate or replace.
+
+---
+
+# 6. DATA VERIFICATION SYSTEM
+
+Every opportunity must contain:
+
+- Organization
+- Opportunity title
+- Opportunity type
+- Description
+- Eligibility criteria
+- Benefits
+- Application start date
+- Application deadline
+- Required documents
+- Official information URL
+- Official application URL
+- Source type
+- Verification status
+- Last verified date
+- Last updated date
+
+Verification statuses:
+
+### VERIFIED OFFICIAL
+
+The opportunity has been checked against the official organization/government source.
+
+### VERIFIED ORGANIZATION
+
+The opportunity belongs to a known organization and has been verified from its official source.
+
+### PENDING VERIFICATION
+
+Opportunity has been submitted but has not yet been verified.
+
+### EXPIRED
+
+The deadline has passed.
+
+### NEEDS UPDATE
+
+The source exists but information has changed or needs administrator review.
+
+Only VERIFIED opportunities should appear prominently in the default recommendation feed.
+
+---
+
+# 7. DO NOT SCRAPE RANDOM WEBSITES
+
+Do not build an uncontrolled scraper that copies information from random scholarship websites.
+
+For the initial version:
+
+- Use a curated database.
+- Allow administrators to manually add opportunities.
+- Store official URLs.
+- Store verification timestamps.
+- Build the architecture so automated ingestion can be added later.
+
+If automated data collection is added later, it must respect:
+
+- robots.txt
+- website terms
+- API rules
+- copyright
+- rate limits
+- source attribution
+
+Do not copy entire pages or copyrighted content.
+
+Store structured information and link users to the official source.
+
+---
+
+# 8. USER ONBOARDING
+
+Create a beautiful multi-step onboarding process.
+
+Title:
+
+**"Let's find opportunities made for you."**
+
+Step 1 — Basic Profile
+
+Fields:
+
+- Name
+- Age range or date of birth if genuinely required
+- Gender
+- State
+- District
+- City/town
+- Optional college name
+
+Do not collect unnecessary sensitive information.
+
+---
+
+Step 2 — Education
+
+Fields:
+
+- Education level
+- Degree
+- Branch
+- Current year
+- College/university
+- Study mode
+- Graduation year
+
+Example:
+
+Education:\
+B.Tech
+
+Branch:\
+Artificial Intelligence & Machine Learning
+
+Year:\
+3rd Year
+
+---
+
+Step 3 — Academic Information
+
+Fields:
+
+- Current CGPA/percentage
+- 10th percentage
+- 12th/diploma percentage
+- Academic achievement information where relevant
+
+Allow users to skip information that is not required.
+
+---
+
+Step 4 — Eligibility Attributes
+
+Optional fields:
+
+- Family income range
+- Social category
+- Disability status
+- Single girl child
+- First-generation learner
+- Other opportunity-specific eligibility attributes
+
+Clearly explain why each field is being requested.
+
+Do not ask for:
+
+- Aadhaar number
+- OTP
+- Bank account number
+- UPI PIN
+- Passwords
+- ATM/card details
+- Government login credentials
+
+SheScholar should NEVER collect sensitive credentials that belong on official application portals.
+
+---
+
+Step 5 — Interests
+
+Allow multiple selections:
+
+- Artificial Intelligence
+- Machine Learning
+- Data Science
+- Software Development
+- Cybersecurity
+- Cloud Computing
+- Electronics
+- Research
+- Entrepreneurship
+- Digital Marketing
+- Design
+- Finance
+- Healthcare
+- Social Impact
+- Leadership
+- Content Creation
+- Other
+
+---
+
+Step 6 — Opportunity Preferences
+
+Allow students to select:
+
+- Scholarships
+- Fellowships
+- Internships
+- Competitions
+- Hackathons
+- Training
+- Certifications
+- Research opportunities
+- Women-in-tech programs
+- Entrepreneurship programs
+- Grants
+
+---
+
+# 9. DASHBOARD
+
+After onboarding, show a personalized dashboard.
+
+Header:
+
+**"Hello, [Name] 👋"**
+
+Subheading:
+
+**"Here are opportunities that match your profile."**
+
+Show profile completion:
+
+**Profile 85% complete**
+
+Button:
+
+**Complete Profile**
+
+---
+
+Dashboard sections:
+
+### Recommended for You
+
+Display the most relevant opportunities.
+
+Each card should show:
+
+- Opportunity title
+- Organization
+- Category
+- Deadline
+- Verification badge
+- Match/relevance indicator
+- Short reason
+- Save button
+- View details button
+
+---
+
+### Deadline Alerts
+
+Show:
+
+- Closing soon
+- Closing this week
+- Closing this month
+
+Example:
+
+**3 days left**
+
+Use visual urgency carefully.
+
+---
+
+### Saved Opportunities
+
+Show opportunities saved by the user.
+
+---
+
+### New Opportunities
+
+Show recently verified opportunities.
+
+---
+
+### Based on Your Interests
+
+Example:
+
+**AI & ML**
+
+**Research**
+
+**Women in Technology**
+
+---
+
+# 10. OPPORTUNITY CARD DESIGN
+
+Each card should look clean and modern.
+
+Example structure:
+
+---
+
+🎓 AICTE Pragati Scholarship
+
+AICTE
+
+Scholarship • Women in Technical Education
+
+🟢 Potentially relevant
+
+Deadline:\
+31 October 2026
+
+Why you're seeing this:
+
+✓ Female student\
+✓ Technical degree\
+✓ Your education level matches
+
+[View Details] [Save]
+
+---
+
+Do NOT display "92% eligible."
+
+Instead use:
+
+- Strong profile match
+- Good profile match
+- Potential match
+- Check eligibility
+
+If a numerical score is used internally, label it:
+
+**Profile Relevance Score**
+
+Never call it an eligibility percentage.
+
+---
+
+# 11. OPPORTUNITY DETAILS PAGE
+
+Create a detailed page for every opportunity.
+
+Sections:
+
+## Overview
+
+- Title
+- Organization
+- Category
+- Verification badge
+- Last verified date
+
+## About
+
+Short structured description.
+
+## Who Can Apply?
+
+Show eligibility conditions clearly.
+
+Example:
+
+✓ Female students
+
+✓ Undergraduate students
+
+✓ Technical degree
+
+⚠ Income requirement must be verified
+
+---
+
+## Why SheScholar Recommended This
+
+This is a major feature.
+
+Example:
+
+**Why this opportunity matches your profile**
+
+✓ You are pursuing a technical degree
+
+✓ You selected AI/technology interests
+
+✓ Your academic level appears compatible
+
+✓ The opportunity accepts female students
+
+⚠ Some additional conditions may apply
+
+**Always verify final eligibility from the official source.**
+
+---
+
+## Benefits
+
+Show:
+
+- Scholarship amount if officially specified
+- Fellowship support
+- Internship
+- Certificate
+- Mentorship
+- Training
+- Other benefits
+
+Never invent benefits.
+
+---
+
+## Required Documents
+
+Show only documents explicitly stated by the official source.
+
+Example:
+
+☐ Academic marksheet
+
+☐ Income certificate
+
+☐ College certificate
+
+☐ Category certificate, if applicable
+
+---
+
+## Important Dates
+
+Show:
+
+- Application opens
+- Application deadline
+- Verification deadline if relevant
+
+---
+
+## Official Sources
+
+Display:
+
+**Official Information**
+
+[Visit Official Website]
+
+**Official Application**
+
+[Apply on Official Website]
+
+The user should leave SheScholar and complete the actual application on the official platform.
+
+---
+
+# 12. ELIGIBILITY ENGINE
+
+Create a rule-based eligibility engine.
+
+Each opportunity should have structured eligibility attributes.
+
+Example:
+
+{\
+education_level,\
+degree,\
+branches,\
+gender,\
+minimum_percentage,\
+maximum_income,\
+state,\
+district,\
+year,\
+age_range,\
+category,\
+special_conditions\
+}
+
+Compare these against the student's profile.
+
+The engine should classify:
+
+### MATCH
+
+Profile satisfies the known conditions.
+
+### PARTIAL MATCH
+
+Some conditions match but information is missing.
+
+### DOES NOT MATCH
+
+A known mandatory condition is not satisfied.
+
+### UNKNOWN
+
+The database does not have enough information.
+
+Do NOT automatically reject a student when information is missing.
+
+Example:
+
+If an opportunity requires family income but the user hasn't entered income:
+
+Display:
+
+**"Income information required to determine this condition."**
+
+Not:
+
+**"You are not eligible."**
+
+---
+
+# 13. AI/NLP RECOMMENDATION ENGINE
+
+Build a hybrid recommendation system.
+
+## Layer 1 — Hard eligibility filtering
+
+Use deterministic rules.
+
+Example:
+
+Female + B.Tech + third year + technical field.
+
+---
+
+## Layer 2 — Relevance scoring
+
+Calculate an internal profile relevance score using factors such as:
+
+- Education match
+- Branch match
+- Year match
+- Gender eligibility
+- State/location relevance
+- Academic compatibility
+- Interest similarity
+- Opportunity category preference
+
+Example weighting:
+
+Education:\
+20%
+
+Branch:\
+20%
+
+Year:\
+15%
+
+Eligibility attributes:\
+15%
+
+Location:\
+10%
+
+Academic compatibility:\
+10%
+
+Interest similarity:\
+10%
+
+These weights must be configurable.
+
+---
+
+# 14. NLP SEMANTIC MATCHING
+
+Use NLP to compare:
+
+Student interests/profile:
+
+"Artificial Intelligence, Python, Machine Learning, Data Science"
+
+with opportunity description:
+
+"Students interested in computational sciences, artificial intelligence and data-driven technologies."
+
+Use:
+
+- Sentence Transformers
+- Embeddings
+- Cosine similarity
+
+Do not rely only on exact keyword matching.
+
+The semantic matching component should improve recommendations.
+
+---
+
+# 15. EXPLAINABLE RECOMMENDATIONS
+
+Every recommendation must be explainable.
+
+Never simply display:
+
+**"Recommended by AI."**
+
+Instead:
+
+**"Why this is recommended"**
+
+Show the matching attributes.
+
+Example:
+
+✓ Education level matches
+
+✓ Technology interest matches
+
+✓ Opportunity accepts your student category
+
+✓ Application is currently open
+
+⚠ Income condition has not been checked
+
+This builds trust.
+
+---
+
+# 16. SEARCH SYSTEM
+
+Create a powerful global search.
+
+Search by:
+
+- Opportunity name
+- Organization
+- Category
+- Skill
+- Branch
+- Location
+- Keyword
+
+Example:
+
+Search:
+
+"AI internship"
+
+Results:
+
+AI internships\
+ML internships\
+Women in AI programs\
+Data science fellowships
+
+---
+
+# 17. FILTER SYSTEM
+
+Filters:
+
+### Opportunity Type
+
+- Scholarship
+- Internship
+- Fellowship
+- Competition
+- Hackathon
+- Training
+- Certification
+- Grant
+
+### Field
+
+- AI/ML
+- CSE
+- ECE
+- Mechanical
+- Civil
+- Business
+- Research
+- etc.
+
+### Eligibility
+
+- Women only
+- Open to all
+- Students
+- Undergraduate
+- Postgraduate
+
+### Location
+
+- India
+- State
+- Remote
+- International
+
+### Deadline
+
+- Closing today
+- Closing this week
+- Closing this month
+- Later
+
+### Verification
+
+- Verified official
+- Verified organization
+
+---
+
+# 18. SAVED OPPORTUNITIES
+
+Users can click a bookmark icon.
+
+Saved opportunities should appear under:
+
+**My Opportunities**
+
+Tabs:
+
+- Saved
+- Applying
+- Applied
+- Completed
+- Expired
+
+Allow the user to manually change status.
+
+---
+
+# 19. APPLICATION TRACKER
+
+Add:
+
+**"Track My Application"**
+
+The platform does NOT submit applications itself.
+
+Instead, users can record:
+
+- Saved
+- Planning to apply
+- Application started
+- Applied
+- Interview/selection stage
+- Selected
+- Not selected
+
+Allow notes.
+
+Example:
+
+Opportunity:\
+Women in Tech Fellowship
+
+Status:\
+Application Started
+
+Deadline:\
+12 days
+
+Checklist:
+
+✓ Resume
+
+✓ Academic marksheet
+
+☐ Statement of purpose
+
+☐ Recommendation letter
+
+This makes SheScholar useful beyond discovery.
+
+---
+
+# 20. DEADLINE MANAGEMENT
+
+Each opportunity must have:
+
+- Start date
+- Deadline
+- Status
+
+Automatically calculate:
+
+- Days remaining
+- Closing soon
+- Closed
+
+Statuses:
+
+🟢 Open
+
+🟡 Closing soon
+
+🔴 Deadline approaching
+
+⚫ Closed
+
+Do not show outdated opportunities as active.
+
+---
+
+# 21. REMINDER SYSTEM
+
+Allow:
+
+**Remind me**
+
+Options:
+
+- 30 days before
+- 14 days before
+- 7 days before
+- 3 days before
+- 1 day before
+
+For the MVP, implement in-app reminders.
+
+Later support email notifications.
+
+Do not send spam.
+
+Allow users to disable notifications.
+
+---
+
+# 22. MULTILINGUAL SUPPORT
+
+Support:
+
+- English
+- Telugu
+- Hindi
+
+Start with English + Telugu if implementation scope must be reduced.
+
+Create a proper translation system.
+
+Do not hard-code every sentence separately.
+
+Use localization files.
+
+Example:
+
+en.json
+
+te.json
+
+hi.json
+
+Important:
+
+Official opportunity names and legal requirements should not be mistranslated in ways that change meaning.
+
+Provide:
+
+**View original official information**
+
+---
+
+# 23. VOICE SEARCH
+
+Add a microphone button.
+
+Example:
+
+User says:
+
+"I am a third year AI and ML student from Andhra Pradesh. Show me scholarships for girls."
+
+Flow:
+
+Voice input
+
+↓
+
+Speech-to-text
+
+↓
+
+NLP intent extraction
+
+↓
+
+Search/filter
+
+↓
+
+Personalized results
+
+The system should understand:
+
+- education
+- branch
+- year
+- location
+- gender
+- opportunity type
+
+Do not require users to use voice.
+
+Voice is an accessibility feature.
+
+---
+
+# 24. AI OPPORTUNITY ASSISTANT
+
+Create a small assistant inside the dashboard.
+
+Name:
+
+**SheScholar Assistant**
+
+It can answer questions such as:
+
+- "Show scholarships closing this month."
+- "Which opportunities are relevant to AI students?"
+- "What documents do I need for this opportunity?"
+- "Show women-in-tech programs."
+- "Why was this opportunity recommended?"
+- "What should I apply for before this week ends?"
+
+The assistant MUST answer using the platform's verified database.
+
+Do not allow it to invent opportunities.
+
+If information is unavailable:
+
+**"I couldn't verify that information. Please check the official source."**
+
+---
+
+# 25. ADMIN DASHBOARD
+
+Create a separate protected admin panel.
+
+Admin sections:
+
+### Overview
+
+Show:
+
+- Total users
+- Active users
+- Total opportunities
+- Active opportunities
+- Expired opportunities
+- Pending verification
+- Opportunities needing updates
+
+---
+
+### Opportunity Management
+
+Admin can:
+
+- Add opportunity
+- Edit
+- Delete
+- Verify
+- Unverify
+- Mark expired
+- Update deadline
+- Update source
+- Add documents
+- Add eligibility conditions
+
+---
+
+### Verification Queue
+
+Show:
+
+Opportunity
+
+Submitted by
+
+Source
+
+Status
+
+Last checked
+
+Admin actions:
+
+**Verify**
+
+**Reject**
+
+**Request update**
+
+---
+
+# 26. ADMIN OPPORTUNITY FORM
+
+Fields:
+
+Title
+
+Organization
+
+Opportunity type
+
+Description
+
+Benefits
+
+Eligibility
+
+Education level
+
+Degree
+
+Branch
+
+Gender
+
+Minimum percentage
+
+Income requirement
+
+Age requirement
+
+Location
+
+Start date
+
+Deadline
+
+Required documents
+
+Official information URL
+
+Official application URL
+
+Source URL
+
+Verification status
+
+Last verified date
+
+Notes
+
+---
+
+# 27. OPPORTUNITY EXPIRY AUTOMATION
+
+Every day, automatically check deadlines.
+
+If:
+
+deadline < current date
+
+set:
+
+status = expired
+
+If:
+
+deadline is within 7 days
+
+set:
+
+status = closing_soon
+
+If:
+
+source hasn't been verified for a configurable period
+
+set:
+
+status = needs_update
+
+Do not automatically delete expired opportunities.
+
+Archive them.
+
+---
+
+# 28. FRAUD / SCAM PROTECTION
+
+This is important.
+
+Do not allow opportunities to request sensitive information through SheScholar.
+
+Display a safety notice:
+
+**"SheScholar will never ask for your OTP, PIN, bank password, UPI PIN, or government login credentials."**
+
+On external application links:
+
+Show:
+
+**"You are leaving SheScholar and visiting an external website."**
+
+Then:
+
+[Continue to Official Website]
+
+Do not hide the destination.
+
+---
+
+# 29. USER PRIVACY
+
+Collect only information necessary for recommendations.
+
+Do not collect:
+
+- Aadhaar number
+- PAN number unless absolutely necessary, preferably never
+- Bank account number
+- Debit/credit card details
+- OTP
+- UPI PIN
+- Government portal passwords
+- Authentication credentials for external portals
+
+Use secure authentication.
+
+Passwords must never be stored as plain text.
+
+Prefer Supabase Auth.
+
+---
+
+# 30. DATABASE
+
+Use PostgreSQL.
+
+Recommended stack:
+
+**Supabase PostgreSQL + Supabase Auth**
+
+Tables:
+
+### users
+
+id
+
+email
+
+created_at
+
+---
+
+### student_profiles
+
+id
+
+user_id
+
+name
+
+gender
+
+state
+
+district
+
+city
+
+education_level
+
+degree
+
+branch
+
+year
+
+college
+
+graduation_year
+
+cgpa
+
+percentage_10
+
+percentage_12
+
+income_range
+
+category
+
+disability
+
+single_girl_child
+
+first_generation
+
+interests
+
+preferences
+
+created_at
+
+updated_at
+
+---
+
+### opportunities
+
+id
+
+title
+
+organization
+
+type
+
+description
+
+benefits
+
+education_levels
+
+degrees
+
+branches
+
+gender
+
+minimum_percentage
+
+minimum_cgpa
+
+income_limit
+
+states
+
+age_min
+
+age_max
+
+start_date
+
+deadline
+
+official_info_url
+
+official_application_url
+
+source_url
+
+verification_status
+
+last_verified
+
+last_updated
+
+status
+
+created_at
+
+updated_at
+
+---
+
+### opportunity_documents
+
+id
+
+opportunity_id
+
+document_name
+
+required
+
+description
+
+---
+
+### opportunity_interests
+
+id
+
+opportunity_id
+
+interest
+
+---
+
+### saved_opportunities
+
+id
+
+user_id
+
+opportunity_id
+
+created_at
+
+---
+
+### application_tracking
+
+id
+
+user_id
+
+opportunity_id
+
+status
+
+notes
+
+updated_at
+
+---
+
+### reminders
+
+id
+
+user_id
+
+opportunity_id
+
+reminder_date
+
+notification_type
+
+status
+
+---
+
+### notifications
+
+id
+
+user_id
+
+title
+
+message
+
+read
+
+created_at
+
+---
+
+### admin_users
+
+id
+
+user_id
+
+role
+
+---
+
+### verification_logs
+
+id
+
+opportunity_id
+
+admin_id
+
+action
+
+notes
+
+timestamp
+
+---
+
+# 31. SECURITY
+
+Implement:
+
+- Supabase Auth
+- Row Level Security
+- Protected admin routes
+- Input validation
+- API authentication
+- Rate limiting where appropriate
+- Secure environment variables
+- HTTPS in production
+- No secrets in frontend
+- No API keys committed to GitHub
+- Proper CORS configuration
+- Server-side validation
+
+Users should only be able to modify their own profiles, saved opportunities, reminders, and application tracking records.
+
+Only administrators can modify verified opportunity records.
+
+---
+
+# 32. FRONTEND TECHNOLOGY
+
+Use:
+
+**React + TypeScript**
+
+Use a clean component architecture.
+
+Recommended structure:
+
+src/
+
+components/
+
+pages/
+
+layouts/
+
+hooks/
+
+services/
+
+lib/
+
+types/
+
+utils/
+
+assets/
+
+---
+
+# 33. BACKEND TECHNOLOGY
+
+Use:
+
+**Python + FastAPI**
+
+Structure:
+
+backend/
+
+app/
+
+main.py
+
+routers/
+
+models/
+
+schemas/
+
+services/
+
+recommendation/
+
+eligibility/
+
+database/
+
+utils/
+
+config/
+
+tests/
+
+---
+
+# 34. AI/NLP TECHNOLOGY
+
+Start with:
+
+Python
+
+Sentence Transformers
+
+scikit-learn
+
+NumPy
+
+Pandas
+
+FastAPI
+
+Use:
+
+- embeddings
+- cosine similarity
+- rule-based matching
+- explainable scoring
+
+Do not add an expensive paid AI API unless necessary.
+
+The basic product must work without a paid LLM API.
+
+---
+
+# 35. DESIGN STYLE
+
+The website must NOT look like a generic government portal.
+
+It should look like a modern startup/education platform.
+
+Visual direction:
+
+- Elegant
+- Warm
+- Professional
+- Feminine without being childish
+- Accessible
+- Minimal
+- Modern
+- Trustworthy
+
+Avoid:
+
+- excessive pink
+- hearts everywhere
+- glitter effects
+- cartoon women
+- childish illustrations
+- overly decorative UI
+- stereotypical "girls-only" visual design
+
+Use a sophisticated palette.
+
+Suggested colors:
+
+Primary:\
+Deep plum / violet
+
+Secondary:\
+Soft lavender
+
+Accent:\
+Warm coral or rose
+
+Background:\
+Off-white / very light neutral
+
+Text:\
+Deep charcoal
+
+Success:\
+Accessible green
+
+Warning:\
+Amber
+
+Error:\
+Red
+
+Do not overuse gradients.
+
+---
+
+# 36. TYPOGRAPHY
+
+Use a modern font such as:
+
+**Inter**
+
+or
+
+**Manrope**
+
+Headings should be strong but not oversized.
+
+Body text should be highly readable.
+
+Use consistent spacing.
+
+---
+
+# 37. LANDING PAGE
+
+Hero section:
+
+Large headline:
+
+**"Find opportunities made for you."**
+
+Supporting text:
+
+**"Discover verified scholarships, internships, fellowships, competitions, and women-focused programs personalized to your student profile."**
+
+Primary button:
+
+**Find My Opportunities**
+
+Secondary button:
+
+**Explore Opportunities**
+
+Hero visual:
+
+Show a polished opportunity dashboard preview rather than a generic stock photo.
+
+---
+
+# 38. LANDING PAGE SECTIONS
+
+### Hero
+
+Find opportunities made for you.
+
+---
+
+### How It Works
+
+Three or four steps:
+
+**1. Build Your Profile**
+
+Tell us about your education, interests and goals.
+
+**2. Discover Matches**
+
+SheScholar compares your profile with verified opportunities.
+
+**3. Understand Why**
+
+See exactly why each opportunity was recommended.
+
+**4. Never Miss a Deadline**
+
+Save opportunities and receive reminders.
+
+---
+
+### Categories
+
+Cards:
+
+🎓 Scholarships
+
+💼 Internships
+
+🔬 Fellowships
+
+🏆 Competitions
+
+👩‍💻 Women in Tech
+
+📚 Training
+
+---
+
+### Trust Section
+
+Title:
+
+**"Verified information. Clear sources. No guesswork."**
+
+Explain:
+
+- Official sources
+- Verification dates
+- Direct application links
+- No unnecessary sensitive information
+
+---
+
+### Why SheScholar?
+
+Use concise points:
+
+- Personalized discovery
+- Verified opportunities
+- Explainable recommendations
+- Deadline tracking
+- Multilingual support
+- Student-friendly experience
+
+---
+
+### CTA
+
+**"Your next opportunity may be easier to find than you think."**
+
+Button:
+
+**Create My Profile**
+
+---
+
+# 39. NAVIGATION
+
+Desktop navbar:
+
+Logo:
+
+**SheScholar**
+
+Links:
+
+Home
+
+Opportunities
+
+For You
+
+Saved
+
+Applications
+
+Resources
+
+Profile
+
+Right side:
+
+Notifications
+
+Profile menu
+
+---
+
+# 40. MOBILE NAVIGATION
+
+Bottom navigation:
+
+Home
+
+Discover
+
+Saved
+
+Applications
+
+Profile
+
+Use a hamburger menu for secondary navigation.
+
+---
+
+# 41. RESPONSIVENESS
+
+The entire application must work on:
+
+- Desktop
+- Laptop
+- Tablet
+- Android phones
+- iPhone
+
+Test:
+
+320px
+
+375px
+
+425px
+
+768px
+
+1024px
+
+1440px
+
+Do not allow horizontal scrolling.
+
+---
+
+# 42. ACCESSIBILITY
+
+Follow accessible design principles.
+
+Implement:
+
+- Keyboard navigation
+- Proper labels
+- Semantic HTML
+- ARIA where necessary
+- Sufficient contrast
+- Focus states
+- Screen-reader-friendly controls
+- Alt text
+- Large touch targets
+- Reduced motion option if animations are used
+
+Do not depend only on color to communicate status.
+
+---
+
+# 43. LOADING STATES
+
+Every API-driven section needs:
+
+- Skeleton loaders
+- Empty states
+- Error states
+- Retry button
+
+Example:
+
+**No saved opportunities yet**
+
+"Save opportunities you want to revisit later."
+
+Button:
+
+**Explore Opportunities**
+
+---
+
+# 44. ERROR HANDLING
+
+Do not show technical errors such as:
+
+"500 Internal Server Error."
+
+Instead:
+
+**"Something went wrong while loading opportunities."**
+
+Buttons:
+
+**Try Again**
+
+and
+
+**Go Back**
+
+Log technical errors securely on the backend.
+
+---
+
+# 45. EMPTY STATES
+
+Examples:
+
+No recommendations:
+
+**"Complete more of your profile to discover better matches."**
+
+No saved opportunities:
+
+**"You haven't saved any opportunities yet."**
+
+No deadlines:
+
+**"You're all caught up."**
+
+---
+
+# 46. SEARCH PERFORMANCE
+
+Do not load the entire opportunity database into the browser.
+
+Use backend filtering/search.
+
+Implement pagination.
+
+Example:
+
+20 opportunities per page.
+
+---
+
+# 47. RECOMMENDATION PERFORMANCE
+
+Calculate recommendations efficiently.
+
+Do not repeatedly recalculate expensive embeddings for every request.
+
+Precompute opportunity embeddings when opportunities are created or updated.
+
+Store embeddings appropriately if the selected database architecture supports vector search.
+
+If using Supabase/PostgreSQL, consider pgvector for semantic search.
+
+---
+
+# 48. FUTURE VECTOR SEARCH
+
+Design the architecture so it can support:
+
+PostgreSQL
+
+- \
+
+
+pgvector
+
+- \
+
+
+Sentence Transformer embeddings
+
+This will allow semantic opportunity search.
+
+Example:
+
+User searches:
+
+"research programs related to artificial intelligence"
+
+The system should also find opportunities described as:
+
+"computational science research fellowship"
+
+even when exact words differ.
+
+---
+
+# 49. ADMIN ANALYTICS
+
+Create charts for:
+
+- New users
+- Active users
+- Most searched categories
+- Most saved opportunities
+- Most viewed opportunities
+- Opportunities nearing deadlines
+- Verification queue
+- Popular branches
+- Popular interests
+
+Do not expose individual students' private information unnecessarily.
+
+---
+
+# 50. USER ANALYTICS
+
+User dashboard can show:
+
+**Your Opportunity Activity**
+
+Saved:\
+12
+
+Applying:\
+4
+
+Applied:\
+2
+
+Closing soon:\
+3
+
+Recommended:\
+18
+
+This is useful without being intrusive.
+
+---
+
+# 51. PROFILE COMPLETION
+
+Calculate:
+
+Profile completion percentage.
+
+Example:
+
+**85% complete**
+
+Explain:
+
+"Add your interests to improve recommendations."
+
+Avoid forcing users to provide optional sensitive information.
+
+---
+
+# 52. RECOMMENDATION FEEDBACK
+
+After viewing an opportunity, allow:
+
+**Was this recommendation useful?**
+
+👍 Yes
+
+👎 Not relevant
+
+If "Not relevant":
+
+Ask:
+
+"Why?"
+
+Options:
+
+- Not my field
+- Not eligible
+- Deadline passed
+- Not interested
+- Location doesn't work
+- Other
+
+Use this feedback to improve future recommendations.
+
+---
+
+# 53. PERSONALIZATION
+
+The system should learn from:
+
+- Saved opportunities
+- Viewed opportunities
+- Applied opportunities
+- Selected interests
+- Feedback
+- Search history where appropriate
+
+But do not create a hidden profile of sensitive characteristics beyond what is necessary.
+
+Allow users to clear personalization data.
+
+---
+
+# 54. OFFICIAL SOURCE WARNING
+
+Whenever a user clicks an external application:
+
+Show:
+
+**"You're leaving SheScholar."**
+
+Then display:
+
+Website:
+
+[official-domain]
+
+**Always verify that the website address matches the official organization before entering personal information.**
+
+Button:
+
+**Continue**
+
+---
+
+# 55. NO FAKE DATA
+
+Do NOT generate fake scholarships.
+
+Do NOT invent:
+
+- organizations
+- deadlines
+- scholarship amounts
+- eligibility criteria
+- application links
+
+For development, clearly label mock/demo data as:
+
+**DEMO DATA**
+
+Before production, replace it with verified records.
+
+---
+
+# 56. NO FALSE CLAIMS
+
+Never say:
+
+"You are eligible."
+
+Instead:
+
+"Your profile matches the eligibility information currently stored in SheScholar."
+
+Then:
+
+"Final eligibility must be confirmed on the official source."
+
+---
+
+# 57. IMPORTANT DIFFERENTIATION FROM EXISTING PLATFORMS
+
+SheScholar should NOT try to compete with government portals by pretending to be the official application system.
+
+Its purpose is:
+
+**DISCOVERY + PERSONALIZATION + ORGANIZATION + REMINDERS + EXPLAINABILITY**
+
+The actual application remains on the official provider's website.
+
+---
+
+# 58. RESOURCE CENTER
+
+Create a Resources page.
+
+Sections:
+
+### Scholarship Guide
+
+How scholarships work.
+
+### Application Checklist
+
+General checklist.
+
+### Avoiding Scholarship Scams
+
+Explain:
+
+- Never share OTP
+- Never share PIN
+- Verify domain
+- Be cautious about payment requests
+- Verify through official organization
+
+### How to Build a Strong Student Profile
+
+Resume
+
+Projects
+
+Certifications
+
+Achievements
+
+Skills
+
+### Opportunity Preparation
+
+How to prepare for:
+
+- internships
+- fellowships
+- hackathons
+- scholarships
+
+---
+
+# 59. COLLEGE VERSION — FUTURE FEATURE
+
+Design architecture so colleges can eventually have:
+
+**College Dashboard**
+
+A college could:
+
+- Share verified opportunities
+- Recommend programs to students
+- Track general student engagement
+- Publish deadlines
+
+Do not build this in the MVP unless time allows.
+
+---
+
+# 60. OPPORTUNITY SUBMISSION
+
+Future feature:
+
+Organizations can submit opportunities.
+
+Submission fields:
+
+- Organization
+- Opportunity
+- Description
+- Eligibility
+- Deadline
+- Official URL
+- Application URL
+- Contact
+
+Submission goes into:
+
+**Pending Verification**
+
+Admin must verify it before publishing.
+
+Never immediately publish user-submitted opportunities.
+
+---
+
+# 61. RECOMMENDED MVP
+
+If project scope becomes too large, prioritize:
+
+### MUST HAVE
+
+1. Landing page
+2. Authentication
+3. Student profile
+4. Opportunity database
+5. Search/filter
+6. Eligibility engine
+7. Personalized recommendations
+8. Opportunity details
+9. Official source links
+10. Save opportunities
+11. Deadline tracking
+12. Admin dashboard
+13. Verification system
+14. Responsive UI
+
+### SHOULD HAVE
+
+15. Application tracker
+16. Notifications
+17. Explainable recommendations
+18. Telugu/English
+
+### ADVANCED
+
+19. NLP semantic matching
+20. Voice search
+21. AI assistant
+22. Recommendation feedback
+23. Analytics
+24. pgvector
+
+Do not sacrifice reliability to add advanced AI features.
+
+---
+
+# 62. PROJECT FOLDER STRUCTURE
+
+Use a clean monorepo:
+
+she-scholar/
+
+frontend/
+
+src/
+
+components/
+
+pages/
+
+layouts/
+
+hooks/
+
+services/
+
+lib/
+
+types/
+
+utils/
+
+assets/
+
+backend/
+
+app/
+
+routers/
+
+models/
+
+schemas/
+
+services/
+
+recommendation/
+
+eligibility/
+
+database/
+
+utils/
+
+tests/
+
+data/
+
+seed/
+
+docs/
+
+README.md
+
+.env.example
+
+.gitignore
+
+---
+
+# 63. API DESIGN
+
+Implement REST APIs.
+
+Example:
+
+GET /api/opportunities
+
+GET /api/opportunities/{id}
+
+GET /api/recommendations
+
+POST /api/profile
+
+GET /api/profile
+
+PUT /api/profile
+
+POST /api/opportunities/{id}/save
+
+DELETE /api/opportunities/{id}/save
+
+GET /api/saved
+
+POST /api/applications
+
+PUT /api/applications/{id}
+
+POST /api/reminders
+
+GET /api/notifications
+
+POST /api/admin/opportunities
+
+PUT /api/admin/opportunities/{id}
+
+POST /api/admin/opportunities/{id}/verify
+
+---
+
+# 64. ENVIRONMENT VARIABLES
+
+Create:
+
+.env.example
+
+Never commit actual secrets.
+
+Example:
+
+DATABASE_URL=
+
+SUPABASE_URL=
+
+SUPABASE_ANON_KEY=
+
+SUPABASE_SERVICE_ROLE_KEY=
+
+API_BASE_URL=
+
+EMAIL_API_KEY=
+
+AI_API_KEY=
+
+Only include variables that are actually used.
+
+Do not expose server-side secrets to the frontend.
+
+---
+
+# 65. TESTING
+
+Implement tests for:
+
+### Eligibility
+
+- Matching student
+- Non-matching student
+- Missing information
+- Boundary values
+
+### Recommendation
+
+- Interest matching
+- Branch matching
+- Deadline filtering
+
+### Authentication
+
+- Registration
+- Login
+- Unauthorized access
+
+### Admin
+
+- Unauthorized admin access
+- Verification
+- Editing
+
+### UI
+
+- Mobile
+- Desktop
+- Loading
+- Empty states
+
+---
+
+# 66. DEPLOYMENT
+
+Prepare the project for production deployment.
+
+Frontend:
+
+Deploy to a modern frontend hosting service such as Vercel or Netlify.
+
+Backend:
+
+Deploy FastAPI to a suitable backend host such as Render, Railway, Fly.io, or another production-compatible service.
+
+Database:
+
+Supabase PostgreSQL.
+
+Authentication:
+
+Supabase Auth.
+
+Use HTTPS.
+
+Configure:
+
+- CORS
+- Environment variables
+- Production API URL
+- Database connection
+- Authentication redirect URLs
+
+---
+
+# 67. SEO
+
+Create proper:
+
+- Page titles
+- Meta descriptions
+- Open Graph tags
+- favicon
+- robots.txt
+- sitemap where appropriate
+
+Example title:
+
+**SheScholar — Find Scholarships & Opportunities Made for You**
+
+---
+
+# 68. BRANDING
+
+Logo concept:
+
+A simple abstract combination of:
+
+- open book
+- upward path
+- subtle star/spark
+
+Do NOT use a stereotypical female silhouette.
+
+Logo should communicate:
+
+**education + opportunity + growth**
+
+---
+
+# 69. MICRO-INTERACTIONS
+
+Use subtle animations:
+
+- Card hover
+- Save/bookmark animation
+- Progress indicators
+- Page transitions
+- Toast notifications
+
+Keep animations fast and professional.
+
+Avoid excessive animation.
+
+---
+
+# 70. PERFORMANCE
+
+Target:
+
+- Fast first load
+- Lazy loading
+- Optimized images
+- Pagination
+- API caching where useful
+- Efficient database queries
+- Debounced search
+- Precomputed embeddings
+
+Do not load unnecessary libraries.
+
+---
+
+# 71. DEMO DATA
+
+For initial development, create approximately:
+
+- 10 scholarships
+- 5 fellowships
+- 5 internships
+- 5 competitions
+- 5 women-in-tech opportunities
+
+Clearly label them as:
+
+**DEMO DATA**
+
+Use realistic but clearly non-fabricated placeholder organizations if actual records cannot be verified.
+
+Do not present fictional opportunities as real.
+
+---
+
+# 72. FINAL DEMO FLOW
+
+The final product demonstration should be:
+
+Landing page
+
+↓
+
+Create account
+
+↓
+
+Student profile
+
+↓
+
+Select:
+
+Female
+
+B.Tech
+
+AI & ML
+
+3rd year
+
+Andhra Pradesh
+
+CGPA 8.4
+
+Interests:
+
+AI
+
+Python
+
+Research
+
+↓
+
+Dashboard
+
+↓
+
+Personalized opportunities appear
+
+↓
+
+Open an opportunity
+
+↓
+
+See:
+
+Eligibility
+
+Why recommended
+
+Documents
+
+Deadline
+
+Verification status
+
+Official source
+
+↓
+
+Save opportunity
+
+↓
+
+Add to application tracker
+
+↓
+
+Set reminder
+
+↓
+
+Return to dashboard
+
+↓
+
+See upcoming deadline
+
+This should work smoothly from beginning to end.
+
+---
+
+# 73. QUALITY STANDARD
+
+The final website must feel like a real startup product, not a college assignment.
+
+It must have:
+
+- Clean architecture
+- Modern UI
+- Real authentication
+- Real database
+- Real recommendation logic
+- Verified-source workflow
+- Responsive design
+- Good error handling
+- Accessibility
+- Security
+- Documentation
+- Deployment readiness
+
+Do not create a static mockup.
+
+Do not make buttons that do nothing.
+
+Every visible button must either work or be clearly marked as a future feature.
+
+---
+
+# 74. README
+
+Create a professional README containing:
+
+Project overview
+
+Problem statement
+
+Solution
+
+Features
+
+Architecture
+
+Technology stack
+
+Database schema
+
+AI/ML approach
+
+Recommendation algorithm
+
+Verification system
+
+Security considerations
+
+Installation
+
+Environment variables
+
+Running frontend
+
+Running backend
+
+Database setup
+
+Testing
+
+Deployment
+
+Future improvements
+
+Screenshots section
+
+---
+
+# 75. FINAL PRODUCT PHILOSOPHY
+
+SheScholar should follow this principle:
+
+**"Discover. Understand. Verify. Apply."**
+
+Discover:\
+Find opportunities relevant to the student.
+
+Understand:\
+Explain eligibility, benefits, documents and deadlines.
+
+Verify:\
+Show trusted official sources and verification dates.
+
+Apply:\
+Redirect the student to the official application portal.
+
+Never pretend to be the organization providing the scholarship.
+
+Never collect unnecessary sensitive information.
+
+Never invent an opportunity.
+
+Never guarantee eligibility.
+
+Never replace official application systems.
+
+---
+
+# 76. FINAL REQUEST TO THE DEVELOPMENT AI
+
+Build this project completely according to the specification above.
+
+Do not simplify the idea into a generic scholarship website.
+
+Start by creating the complete architecture and database schema.
+
+Then implement the application in logical stages.
+
+Before adding advanced AI features, ensure the core system works:
+
+Authentication → Profile → Database → Opportunities → Eligibility → Recommendations → Details → Save → Deadlines → Admin Verification.
+
+Use clean reusable components.
+
+Make the interface polished and responsive.
+
+Use realistic demo data only where clearly labeled.
+
+Keep the project deployable.
+
+Do not leave broken buttons, placeholder pages, fake APIs, or non-functional navigation.
+
+If a feature cannot be fully implemented, create a clean disabled/future-state UI rather than pretending it works.
+
+The final result should look and behave like a real-world student opportunity discovery platform called:
+
+# SHE SCHOLAR
+
+**"Find opportunities made for you." By using this documentation give me the  entire code at once that this can build a website**

@@ -1,0 +1,6 @@
+{
+  "name": "SheScholar",
+  "description": "Find opportunities made for you. Personalized discovery of verified scholarships, internships, fellowships, competitions, and women-in-tech programs for students in India.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
