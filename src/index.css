@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme {
+  --font-serif: "Fraunces", Georgia, serif;
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-plum-950: #260d3a;
@@ -14,11 +15,12 @@
 
   --color-rose-accent: #c84b61;
   --color-rose-soft: #fdf2f4;
+  --color-gold-accent: #d5aa50;
 
-  --color-canvas: #faf9fc;
+  --color-canvas: #fffdf9;
   --color-ink: #181424;
   --color-ink-muted: #524c63;
-  --color-hairline: #e6e2ee;
+  --color-hairline: #e5deee;
 }
 
 @layer base {
@@ -39,12 +41,31 @@
   }
 }
 
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
 .headline-balance {
   text-wrap: balance;
+}
+
+/* LoadShare-inspired diagonal editorial surfaces */
+.hero-diagonal-surface {
+  background: #fffdf9;
+}
+
+.auth-diagonal-surface {
+  background: linear-gradient(135deg, #ede5f7 0% 38%, #381453 38%);
+}
+
+@media (min-width: 1024px) {
+  .hero-diagonal-surface {
+    background: linear-gradient(117deg, #fffdf9 0% 52%, #ede5f7 52%);
+  }
 }
 
 /* Smooth 150-200ms settling transitions */
