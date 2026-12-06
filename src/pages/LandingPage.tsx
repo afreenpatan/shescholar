@@ -85,11 +85,9 @@ export function LandingPage({ language, onNavigate, onExploreCategory }: Landing
               Personalized Student Opportunity Discovery
             </p>
             <h1 className="headline-balance font-editorial mt-4 text-4xl font-normal leading-[1.02] tracking-tight text-[#181424] sm:text-6xl">
-              One profile.
+              Find opportunities
               <br />
-              <em className="italic text-[#C84B61]">Many doors.</em>
-              <br />
-              A clearer journey.
+              <em className="italic text-[#C84B61]">made for you.</em>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#524C63]">
               {translate(language, 'hero.subtitle')}
