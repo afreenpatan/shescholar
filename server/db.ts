@@ -23,11 +23,31 @@ export class SheScholarDatabase {
   public embeddingCache: Map<string, Record<string, number>> = new Map();
 
   constructor(dbPath?: string) {
-    const targetPath = dbPath ?? process.env.SQLITE_DB_PATH ?? path.resolve(process.cwd(), 'data/shescholar.db');
+    const defaultLocal = path.resolve(process.cwd(), 'data/shescholar.db');
+    const isServerless = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+    let targetPath =
+      dbPath ??
+      process.env.SQLITE_DB_PATH ??
+      (isServerless ? '/tmp/shescholar.db' : defaultLocal);
+
     if (targetPath !== ':memory:') {
-      fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+      try {
+        fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+      } catch {
+        targetPath = '/tmp/shescholar.db';
+        try {
+          fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+        } catch {
+          targetPath = ':memory:';
+        }
+      }
     }
-    this.db = new DatabaseSync(targetPath);
+
+    try {
+      this.db = new DatabaseSync(targetPath);
+    } catch {
+      this.db = new DatabaseSync(':memory:');
+    }
     this.initSchema();
     this.seedInitialOpportunities();
     this.runExpirySweep();
