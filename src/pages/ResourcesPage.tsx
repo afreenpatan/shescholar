@@ -1,4 +1,5 @@
 import { BookOpen, CheckSquare, FileCheck, ShieldAlert, UserCheck } from 'lucide-react';
+import { IllustrationFrame } from '../components/IllustrationFrame';
 
 export function ResourcesPage() {
   return (
@@ -15,14 +16,12 @@ export function ResourcesPage() {
           </p>
         </div>
         <div className="lg:col-span-5">
-          <div className="h-56 overflow-hidden rounded-xl border border-[#E6E2EE] lg:h-full">
-            <img
-              src="/src/assets/images/campus_collaborative_study_1796487393805.jpg"
-              alt="Students collaborating with laptops and notebooks in a campus library"
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-cover"
-            />
-          </div>
+          <IllustrationFrame
+            src="/src/assets/images/campus_collaborative_study_1796487393805.jpg"
+            alt="Students collaborating with laptops and notebooks in a campus library"
+            fallbackTitle="Application Preparation Guide"
+            className="h-56 rounded-xl border border-[#E6E2EE] lg:h-full"
+          />
         </div>
       </div>
 
