@@ -11,6 +11,7 @@ import { api } from '../services/api';
 import { translate } from '../lib/i18n';
 import { OpportunityCard } from '../components/OpportunityCard';
 import { EmptyState, ErrorBanner, OpportunityGridSkeleton } from '../components/Skeletons';
+import { IllustrationFrame } from '../components/IllustrationFrame';
 import type { AppRoute } from '../components/Navbar';
 
 interface DashboardPageProps {
@@ -129,14 +130,20 @@ export function DashboardPage({
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-xl border border-[#E6E2EE] bg-[#FAF9FC] p-4 lg:col-span-5">
-          <div>
-            <div className="flex items-center justify-between text-sm">
+        <div className="flex flex-col justify-between gap-4 rounded-xl border border-[#E6E2EE] bg-[#FAF9FC] p-4 sm:flex-row sm:items-center lg:col-span-5">
+          <IllustrationFrame
+            src="/src/assets/images/girl_graduation_scholarship_1796535967379.jpg"
+            alt="Female scholar celebrating academic milestones"
+            fallbackTitle="Your Scholar Journey"
+            className="h-24 w-28 shrink-0 rounded-lg border border-[#E6E2EE] hidden sm:block"
+          />
+          <div className="flex-1">
+            <div className="flex items-center justify-between gap-2 text-sm">
               <span className="font-semibold text-[#181424]">Profile {completion}% complete</span>
               <button
                 type="button"
                 onClick={() => onNavigate('onboarding')}
-                className="text-xs font-semibold text-[#4A1D6B] hover:underline"
+                className="text-xs font-semibold text-[#4A1D6B] hover:underline whitespace-nowrap"
               >
                 {translate(language, 'dashboard.completeProfile')}
               </button>
