@@ -115,12 +115,12 @@ export function LandingPage({ language, onNavigate, onExploreCategory }: Landing
           </div>
 
           <div className="relative lg:col-span-6">
-            <div className="relative mx-auto max-w-xl">
+            <div className="relative mx-auto max-w-[460px]">
               <IllustrationFrame
-                src="/src/assets/images/hero_girl_scholar_diagram_1796535966117.jpg"
-                alt="Editorial illustration of an Indian female college student connecting with scholarships, coding, and research diagrams"
+                src="/assets/aistudio/Working_Women_25d80fc0.jpeg"
+                alt="Illustration of a student at her laptop surrounded by checklist, process, email, and calendar icons"
                 fallbackTitle="SheScholar Opportunity Matching"
-                className="aspect-[4/3] w-full rounded-sm border border-[#D8CFE6] bg-white shadow-[14px_14px_0px_rgba(74,29,107,0.14)]"
+                className="aspect-square w-full rounded-sm border border-[#D8CFE6] bg-white shadow-[14px_14px_0px_rgba(74,29,107,0.14)]"
               />
               <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-4 sm:-left-4 bg-[#381453] px-4 py-3 text-white shadow-[6px_6px_0px_#D5AA50]">
                 <div className="text-[11px] font-semibold text-[#EEC85A]">
