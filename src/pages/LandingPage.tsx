@@ -117,7 +117,7 @@ export function LandingPage({ language, onNavigate, onExploreCategory }: Landing
           <div className="relative lg:col-span-6">
             <div className="relative mx-auto max-w-[460px]">
               <IllustrationFrame
-                src="/assets/aistudio/Working_Women_25d80fc0.jpeg"
+                src="/assets/aistudio/Working Women.jpeg"
                 alt="Illustration of a student at her laptop surrounded by checklist, process, email, and calendar icons"
                 fallbackTitle="SheScholar Opportunity Matching"
                 className="aspect-square w-full rounded-sm border border-[#D8CFE6] bg-white shadow-[14px_14px_0px_rgba(74,29,107,0.14)]"
